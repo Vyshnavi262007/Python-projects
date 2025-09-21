@@ -1,0 +1,38 @@
+import cv2
+
+# Load the Haar cascade classifier
+haar_cascade = cv2.CascadeClassifier(r"C:\Users\Vyshnavi26\OneDrive\Documents\haarcascade_frontalface_default.xml")  # Fixed file name
+
+# Initialize camera
+cam = cv2.VideoCapture(0)
+
+while True:
+    # Read frame from camera
+    ret, img = cam.read()
+    
+    if not ret:
+        print("Failed to grab frame")
+        break
+
+    # Convert image to grayscale
+    grayImg = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # Detect faces
+    faces = haar_cascade.detectMultiScale(grayImg, scaleFactor=1.3, minNeighbors=4)
+
+    # Draw rectangle around detected faces
+    for (x, y, w, h) in faces:
+        cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
+
+    # Show the frame
+    cv2.imshow("Face Detection", img)
+
+    # Wait for key press
+    key = cv2.waitKey(10)
+
+    if key == 27:  # Escape key (ASCII 27) to exit
+        break
+
+# Release camera and close windows
+cam.release()
+cv2.destroyAllWindows()  # Fixed typo: dstroyAllWindows -> destroyAllWindows
